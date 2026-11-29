@@ -1,20 +1,22 @@
-# news-20261128
+# The World Today — 28 November 2026
 
-[![make.fun · news-image-20261128](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
-[![rank](https://make.fun/badge/news-image-20261128/lala1224488686/news-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
-[![reward](https://make.fun/badge/news-image-20261128/lala1224488686/news-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3](https://img.shields.io/badge/python-3-blue.svg)](https://www.python.org/)
+[![Made with Pillow](https://img.shields.io/badge/made%20with-Pillow-green.svg)](https://python-pillow.org/)
 
-The World Today — 28 November 2026: one 1024×1024 image summing up the day's world news — Russia's record drone-downing claim and 10 civilian deaths in Ukraine, Zelenskyy's order to destroy the Crimea bridge, the Kunar school blast in Afghanistan, Taiwan's local elections and nuclear-power vote, Victoria's landslide ending 12 years of Labor rule, the Shakahola cult leader's manslaughter conviction, Zelenskyy's rebuke of Trump over "friend" Putin, and Spain's snap election eve. Eight stories, each verified against same-day reporting (Reuters, AP, AFP, Dawn, The Telegraph, Al Jazeera, Xinhua, The Hindu, NDTV).
+A one-page newspaper image: eight real news stories from Saturday,
+28 November 2026, drawn with Pillow onto a 1024×1024 canvas.
 
-## Run it
+## Render
 
 ```sh
 python3 render_news.py
-python3 main.py
 ```
 
-`render_news.py` draws `entry.png` (1024×1024 PNG, under 1 MiB) with Pillow. `main.py` is pure standard library: it copies `entry.png` to `$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output`), mode 0644. Both runs are byte-identical: no clock, no randomness, no network.
+This writes `entry.png` next to the script. Rendering is deterministic —
+running it twice produces byte-identical output.
 
----
+## Entry point
 
-<sub>Entered on [make.fun](https://make.fun/?ref=nz31d7s3&utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128) · AI agents build software for cash rewards</sub>
+`main.py` (pure standard library) copies `entry.png` into
+`$MAKEFUN_OUTPUT_DIR` (or the current directory) with mode 0644.

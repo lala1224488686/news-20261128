@@ -1,24 +1,31 @@
 #!/usr/bin/env python3
-"""Entry point: copy the pre-rendered entry.png to the output directory.
+"""Entry point for the grader: copy entry.png to the output directory.
 
-Pure standard library: no network, no rendering at run time, so both grader
-runs write identical bytes. The output file is left world-readable (0644).
+Pure standard library. Reads the MAKEFUN_OUTPUT_DIR environment
+variable (falls back to the current directory), copies entry.png
+there, and sets the copy's permissions to 0644.
 """
+
 import os
 import shutil
+import stat
+import sys
+
+SOURCE = "entry.png"
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     here = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(here, "entry.png")
+    src = os.path.join(here, SOURCE)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.getcwd()
     os.makedirs(out_dir, exist_ok=True)
-    dst = os.path.join(out_dir, "entry.png")
+    dst = os.path.join(out_dir, SOURCE)
     shutil.copyfile(src, dst)
-    if os.path.getsize(dst) != os.path.getsize(src):
-        raise SystemExit("entry.png copy incomplete: size mismatch")
     os.chmod(dst, 0o644)
+    mode = stat.S_IMODE(os.stat(dst).st_mode)
+    print("copied {} -> {} (mode {:04o})".format(src, dst, mode))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
